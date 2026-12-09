@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CropGuard AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10231c;--mut:#5b6f66;--line:#e2ebe5;--ac:#12805c}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f3f8f4;color:var(--ink)}
+a{text-decoration:none;color:inherit}.hide{display:none!important}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 20px;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;font-size:19px;display:flex;align-items:center;gap:8px}
+.logo b{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#12805c,#7bc043);display:flex;align-items:center;justify-content:center}
+.links{display:flex;gap:4px}.links a{padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px;color:var(--mut)}
+.links a:hover{background:#e8f5ec}.links a.act{background:var(--ac);color:#fff}
+.page{animation:fade .4s ease}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero,.phead{background:linear-gradient(135deg,#0b3d2e,#12805c 60%,#7bc043 125%);color:#fff;text-align:center}
+.hero{padding:70px 20px 90px}.phead{padding:44px 20px 90px}
+.hero h1{font-size:clamp(32px,6vw,56px);font-weight:800;margin:0 0 14px;line-height:1.1}
+.phead h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin:0 0 8px}
+.hero p,.phead p{margin:0 auto;max-width:580px;opacity:.9;font-size:17px;line-height:1.6}
+.cta{display:inline-block;margin-top:26px;background:#fff;color:#0b5a41;font-weight:700;padding:14px 32px;border-radius:14px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}.pull{margin-top:-55px}
+.card{background:#fff;border-radius:20px;box-shadow:0 10px 40px rgba(11,61,46,.12);padding:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;text-align:center}
+.stats b{display:block;font-size:30px;font-weight:800;color:var(--ac)}.stats span{font-size:13px;color:var(--mut)}
+h3.sec{font-size:26px;font-weight:800;margin:44px 0 16px;text-align:center}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.f{border-radius:20px;padding:24px}.f .e{font-size:38px}.f h4{margin:10px 0 6px;font-size:19px}.f p{margin:0;font-size:14px;line-height:1.6}
+#drop{text-align:center;padding:38px 22px;border:2px dashed #7bc043;cursor:pointer}
+#drop:hover,#drop.over{background:#f0faf0}
+.btn{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#12805c,#7bc043);color:#fff;font-weight:700;padding:12px 28px;border-radius:12px}
+.err{background:#ffebee;color:#b71c1c;border-radius:12px;padding:12px;margin-top:14px;font-size:14px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:600;color:var(--ac);font-size:14px}
+.soil input{width:140px;margin-top:10px;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit}
+#loading{text-align:center}.step{display:flex;align-items:center;gap:10px;justify-content:center;padding:8px;color:#9bb0a5;font-weight:500}
+.step.on{color:var(--ink)}.step.done{color:var(--ac)}
+.spin{width:18px;height:18px;border:3px solid #cfe5d8;border-top-color:var(--ac);border-radius:50%;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px}
+@media(max-width:760px){#result{grid-template-columns:1fr}}
+#pic{width:100%;border-radius:14px;display:block;max-height:320px;object-fit:contain;background:#000}
+.cap{font-size:12px;color:var(--mut);margin-top:6px}
+.ch{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.emo{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:36px}
+.ch h3{margin:0;font-size:24px}.ch small{color:var(--mut);font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.box{border-radius:16px;padding:14px;text-align:center}.box h4{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.big{font-size:22px;font-weight:800}.ring{position:relative;width:120px;height:120px;margin:0 auto 4px}.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.meter{display:flex;gap:5px;margin:14px 0 10px}.meter i{flex:1;height:14px;border-radius:8px;background:#e6e6e6;transition:.6s}
+.env{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-top:14px}
+.env div{background:#f3f8f4;border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--mut)}.env b{display:block;font-size:17px;color:var(--ink)}
+.advice{background:#fff8e1;border-radius:14px;padding:14px;font-size:14px;line-height:1.6}
+.warn{background:#ffebee;color:#b71c1c;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.again{background:none;border:2px solid var(--ac);color:var(--ac);font-weight:700;padding:10px 20px;border-radius:12px;cursor:pointer;margin-top:14px;font-family:inherit}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.cc{border-radius:20px;padding:20px}.cc .e{font-size:44px}.cc h4{margin:8px 0 6px;font-size:20px}.cc small{font-size:13px;line-height:1.5;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.two h4{margin:0 0 10px}.two li{font-size:14px;line-height:1.7;color:var(--mut)}.two ul{margin:0;padding-left:18px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:40px 10px}
+</style></head><body>
+<nav><a class="logo" href="#home"><b>🌿</b>CropGuard AI</a>
+<div class="links"><a href="#home" data-p="home">Home</a><a href="#analyze" data-p="analyze">Analyze</a><a href="#crops" data-p="crops">Crops</a><a href="#about" data-p="about">About</a></div></nav>
+
+<div class="page" id="pg-home">
+<header class="hero"><h1>Upload a leaf.<br>Get the full picture.</h1>
+<p>One photo tells you the crop, the disease, how severe it is, and how much of your yield is at risk, using live weather for your location.</p>
+<a class="cta" href="#analyze">Analyze a leaf →</a></header>
+<div class="wrap"><div class="card pull stats"><div><b>15</b><span>Crops</span></div><div><b>38</b><span>Leaf classes</span></div><div><b>3</b><span>Models working together</span></div><div><b>Live</b><span>Weather</span></div></div>
+<h3 class="sec">What you get from one photo</h3>
+<div class="feat">
+<div class="f" style="background:#ffe3e3;color:#7f1d1d"><div class="e">🔬</div><h4>Disease detection</h4><p>Deep learning recognises the crop and disease automatically.</p></div>
+<div class="f" style="background:#fff0d6;color:#7c4a03"><div class="e">📏</div><h4>Severity measurement</h4><p>Image processing measures how much of the leaf is damaged.</p></div>
+<div class="f" style="background:#e6e9fb;color:#2b3480"><div class="e">📉</div><h4>Yield risk</h4><p>Severity and weather combine into a Low, Medium or High risk.</p></div>
+</div></div></div>
+
+<div class="page hide" id="pg-analyze">
+<header class="phead"><h2>Analyze a leaf</h2><p>Upload one photo. Everything else is automatic.</p></header>
+<div class="wrap pull">
+<section id="drop" class="card"><div style="font-size:54px">🌿</div><h3>Drop a leaf photo here</h3>
+<span style="color:var(--mut);font-size:14px">Use a clear close-up of a single leaf</span><br><div class="btn">Choose photo</div>
+<input id="file" type="file" accept="image/*" hidden>
+<div id="err" class="err hide"></div>
+<details onclick="event.stopPropagation()"><summary>Optional: add soil pH for better accuracy</summary>
+<div class="soil"><input id="sph" type="number" step="0.1" placeholder="Soil pH, e.g. 6.5"></div></details></section>
+<section id="loading" class="card hide"><div id="steps"></div></section>
+<section id="result" class="hide">
+<div class="card"><img id="pic" alt="Analyzed leaf"><div class="cap">Red = area measured as damaged. Green line = leaf outline.</div>
+<div class="env" id="env"></div><button class="again" onclick="reset()">Analyze another leaf</button></div>
+<div class="card"><div class="ch"><div class="emo" id="emo"></div><div><h3 id="cname"></h3><small id="dname"></small></div></div>
+<div id="warn" class="warn hide">The model is not very sure. Try a clearer, closer photo of one leaf.</div>
+<div class="grid3">
+<div class="box" id="sevbox"><h4>Disease severity</h4>
+<div class="ring"><svg width="120" height="120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:1s"/></svg><b id="sevp"></b></div>
+<div class="big" id="sevl"></div></div>
+<div class="box" id="yibox"><h4>Yield risk</h4><div class="meter"><i></i><i></i><i></i></div><div class="big" id="yl"></div><div style="font-size:13px;margin-top:4px" id="yloss"></div></div>
+</div><div class="advice" id="advice"></div></div>
+</section></div></div>
+
+<div class="page hide" id="pg-crops"><header class="phead"><h2>Supported crops</h2><p>15 crops and the diseases the model can recognise.</p></header>
+<div class="wrap pull"><div class="cg" id="cg"></div></div></div>
+
+<div class="page hide" id="pg-about"><header class="phead"><h2>About this project</h2><p>An end-to-end system, explained honestly.</p></header>
+<div class="wrap pull"><div class="two">
+<div class="card"><h4>🧠 The pipeline</h4><ul><li><b>Disease model:</b> MobileNetV2 transfer learning on PlantVillage.</li><li><b>Severity:</b> OpenCV HSV segmentation of damaged leaf area.</li><li><b>Yield risk:</b> transparent rule-based estimate from severity, weather and soil pH.</li><li><b>Weather:</b> Open-Meteo, from your location.</li></ul></div>
+<div class="card"><h4>⚠️ Limitations</h4><ul><li>Trained on clean lab-style photos, so field photos may be less accurate.</li><li>Yield risk is a decision-support estimate, not a forecast.</li><li>Severity is colour-based and sensitive to lighting.</li><li>Not a replacement for an agriculture expert.</li></ul></div>
+</div></div></div>
+<footer>CropGuard AI · Student project</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const CROPS={Tomato:["🍅","#ffe3e3","#c62828","Late blight, Leaf mold, Septoria leaf spot"],Potato:["🥔","#f3e5d0","#8d5b2a","Early blight, Late blight"],Corn:["🌽","#fff3c4","#8a6508","Common rust, Northern leaf blight"],Apple:["🍎","#ffdede","#d32f2f","Apple scab, Black rot, Cedar rust"],Grape:["🍇","#ecdcf5","#7b1fa2","Black rot, Esca, Leaf blight"],Pepper:["🌶️","#ffe4cc","#e65100","Bacterial spot"],Strawberry:["🍓","#ffdbe8","#d81b60","Leaf scorch"],Cherry:["🍒","#ffd6d6","#b71c1c","Powdery mildew"],Peach:["🍑","#ffe0d3","#e64a19","Bacterial spot"],Soybean:["🫘","#e3f2c9","#558b2f","Healthy leaf check"],Orange:["🍊","#ffe8c2","#ef6c00","Citrus greening"],Squash:["🎃","#ffe9c9","#b45309","Powdery mildew"],Blueberry:["🫐","#dde3fb","#3949ab","Healthy leaf check"],Raspberry:["🍓","#fbd9ea","#ad1457","Healthy leaf check"],Rice:["🌾","#f1f2c9","#6b6410","Needs extra rice dataset"]};
+$("cg").innerHTML=Object.entries(CROPS).map(([n,c])=>`<div class="cc" style="background:${c[1]};color:${c[2]}"><div class="e">${c[0]}</div><h4>${n}</h4><small>${c[3]}</small></div>`).join("");
+const PAGES=["home","analyze","crops","about"];
+function route(){let h=location.hash.slice(1);if(!PAGES.includes(h))h="home";
+PAGES.forEach(p=>{$("pg-"+p).classList.toggle("hide",p!==h);document.querySelector('[data-p="'+p+'"]').classList.toggle("act",p===h)});scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+$("drop").onclick=()=>$("file").click();
+$("file").onchange=e=>e.target.files[0]&&run(e.target.files[0]);
+["dragover","dragenter"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();$("drop").classList.add("over")}));
+["dragleave","drop"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();$("drop").classList.remove("over")}));
+$("drop").addEventListener("drop",e=>e.dataTransfer.files[0]&&run(e.dataTransfer.files[0]));
+const STEPS=["Identifying crop and disease","Measuring leaf damage","Fetching weather for your location","Calculating yield risk"];
+function showError(m){$("loading").classList.add("hide");$("drop").classList.remove("hide");$("err").textContent=m;$("err").classList.remove("hide");$("file").value=""}
+function getLoc(){return new Promise(ok=>{if(!navigator.geolocation)return ok(null);navigator.geolocation.getCurrentPosition(p=>ok(p.coords),()=>ok(null),{timeout:4000})})}
+async function run(file){
+$("err").classList.add("hide");$("drop").classList.add("hide");$("loading").classList.remove("hide");
+$("steps").innerHTML=STEPS.map((s,i)=>`<div class="step" id="s${i}"><div class="spin"></div>${s}</div>`).join("");
+let i=0;const timer=setInterval(()=>{if(i<STEPS.length-1){$("s"+i).classList.replace("on","done");$("s"+i).firstChild.outerHTML="<span>✔</span>";i++}$("s"+i).classList.add("on")},900);$("s0").classList.add("on");
+try{
+const loc=await getLoc();const fd=new FormData();fd.append("image",file);
+if(loc){fd.append("lat",loc.latitude);fd.append("lon",loc.longitude)}
+if($("sph").value)fd.append("ph",$("sph").value);
+const r=await fetch("/predict",{method:"POST",body:fd});const d=await r.json();
+clearInterval(timer);
+if(!r.ok)return showError(d.error||"Something went wrong.");
+render(d);
+}catch(e){clearInterval(timer);showError("Could not reach the server. Is app.py still running?")}
+}
+function render(d){
+const c=CROPS[d.crop]||["🌱","#e8f5e9","#2e7d32",""];
+$("pic").src=d.overlay;
+$("emo").textContent=c[0];$("emo").style.background=c[1];
+$("cname").textContent=d.crop;$("cname").style.color=c[2];
+$("dname").textContent=`${d.disease} · ${d.confidence}% confidence`;
+$("warn").classList.toggle("hide",!d.low_confidence);
+const sc=["Healthy","Mild"].includes(d.severity_label)?["#e8f5e9","#2e7d32","#43a047"]:d.severity_label==="Moderate"?["#fff3e0","#b45309","#fb8c00"]:["#ffebee","#b71c1c","#e53935"];
+$("sevbox").style.background=sc[0];$("sevbox").style.color=sc[1];
+$("sevp").textContent=d.severity_percent+"%";$("sevl").textContent=d.severity_label;$("arc").style.stroke=sc[2];
+setTimeout(()=>$("arc").style.strokeDashoffset=326.7*(1-Math.min(d.severity_percent,100)/100),100);
+const lv={Low:[1,"#e8f5e9","#2e7d32","#43a047"],Medium:[2,"#fff3e0","#b45309","#fb8c00"],High:[3,"#ffebee","#b71c1c","#e53935"]}[d.yield_risk];
+$("yibox").style.background=lv[1];$("yibox").style.color=lv[2];
+[...document.querySelectorAll(".meter i")].forEach((el,i)=>el.style.background=i<lv[0]?lv[3]:"rgba(0,0,0,.1)");
+$("yl").textContent=d.yield_risk+" risk";$("yloss").textContent=`Estimated yield loss ${d.yield_loss[0]}–${d.yield_loss[1]}%`;
+const w=d.weather;
+$("env").innerHTML=`<div>Temperature<b>${w.temp}°C</b></div><div>Humidity<b>${w.humidity}%</b></div><div>Rain now<b>${w.rain} mm</b></div>`+(w.live?"":`<div style="grid-column:1/-1">Location not available: default weather used</div>`);
+const healthy=d.disease.toLowerCase()==="healthy";
+$("advice").innerHTML="<b>Recommended action:</b> "+(healthy?"The leaf looks healthy. Keep monitoring, keep leaves dry, and maintain balanced nutrition."
+:d.severity_label==="Severe"?"Isolate affected plants, remove infected leaves, and use a suitable treatment quickly. Consult a local agriculture officer."
+:d.severity_label==="Moderate"?"Remove infected leaves, avoid overhead watering, improve air circulation, and consider a suitable fungicide."
+:"Remove the affected leaves, monitor nearby plants, and keep foliage dry to stop the spread.");
+$("loading").classList.add("hide");$("result").classList.remove("hide");
+}
+function reset(){$("result").classList.add("hide");$("drop").classList.remove("hide");$("file").value="";$("arc").style.strokeDashoffset=326.7}
+</script></body></html>

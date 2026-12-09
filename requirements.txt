@@ -1,0 +1,7 @@
+tensorflow
+flask
+flask-cors
+opencv-python
+numpy
+pillow
+requests
