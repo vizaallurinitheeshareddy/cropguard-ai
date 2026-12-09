@@ -70,3 +70,14 @@ Then open http://127.0.0.1:5000
 
 Python, TensorFlow/Keras, OpenCV, Flask, HTML, CSS, JavaScript, Open-Meteo API
 
+
+## Screenshots
+
+### Home
+![Home page](docs/home.png)
+
+### Diseased leaf: Tomato Late blight
+![Late blight result](docs/blight.png)
+
+### Healthy leaf
+![Healthy leaf result](docs/healthy.png)
