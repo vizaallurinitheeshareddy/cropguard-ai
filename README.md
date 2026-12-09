@@ -1,5 +1,7 @@
 \# CropGuard AI
 
+**Live demo:** https://vizaallurinitheeshareddy.github.io/cropguard-ai/ (runs entirely in your browser; the first analysis takes up to 30 seconds while the model loads)
+
 
 
 Upload a leaf photo and get the crop, the disease, how severe it is, and the yield risk, using live weather for your location.
