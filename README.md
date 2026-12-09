@@ -20,7 +20,9 @@ Upload a leaf photo and get the crop, the disease, how severe it is, and the yie
 
 \## Results
 
-\- Validation accuracy on PlantVillage: \*\*XX%\*\* (replace with your number from Colab)
+\- Validation accuracy: \*\*95.76%\*\* on a random 80/20 split of PlantVillage (10,861 images, 38 classes).
+
+\- This is likely optimistic for real field photos, because PlantVillage images are taken on plain backgrounds.
 
 
 
@@ -33,6 +35,8 @@ Upload a leaf photo and get the crop, the disease, how severe it is, and the yie
 &#x20;   pip install -r requirements.txt
 
 &#x20;   python backend\\app.py
+
+
 
 Then open http://127.0.0.1:5000
 
@@ -50,15 +54,15 @@ Then open http://127.0.0.1:5000
 
 
 
-\## Limitations (honest notes)
+\## Limitations
 
-\- PlantVillage photos are taken on plain backgrounds, so accuracy on real field photos is lower.
+\- Accuracy on real field photos is lower than on lab-style PlantVillage images.
 
-\- Severity is colour-based and can be affected by lighting and pale-yellow disease symptoms.
+\- Severity is colour-based and can be affected by lighting and by pale-yellow symptoms.
 
 \- Yield risk is a rule-based decision-support estimate, not a trained yield forecast.
 
-\- Rice and some crops have limited disease coverage in the dataset.
+\- Some crops have limited disease coverage in the dataset.
 
 
 
